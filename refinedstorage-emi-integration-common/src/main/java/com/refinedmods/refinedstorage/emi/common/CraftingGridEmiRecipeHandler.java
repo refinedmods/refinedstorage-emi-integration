@@ -60,7 +60,14 @@ class CraftingGridEmiRecipeHandler<T extends AbstractCraftingGridContainerMenu> 
 
     @Override
     public boolean canCraft(final EmiRecipe recipe, final EmiCraftContext<T> context) {
-        return true;
+        if (context.getType() == EmiCraftContext.Type.FILL_BUTTON) {
+            // Keep the fill button enabled even when ingredients are missing:
+            // the player can still ctrl + click to autocraft them, and render/getTooltip show what is missing.
+            return true;
+        }
+        // For other contexts, such as the craftables sidebar, only allow recipes whose ingredients are all present
+        // in the inventory provided by getInventory (storage, crafting matrix and player inventory).
+        return context.getInventory().canCraft(recipe);
     }
 
     private static TransferInput toTransferInput(final ResourceRepository<GridResource> repository,

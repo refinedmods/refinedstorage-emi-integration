@@ -7,6 +7,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+-   EMI showing recipes as craftable in the Crafting Grid when not all ingredients are available.
+
 ## [1.0.0] - 2025-03-28
 
 ### Fixed
