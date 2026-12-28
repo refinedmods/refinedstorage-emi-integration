@@ -1,10 +1,6 @@
 plugins {
-    id("refinedarchitect.root")
-    id("refinedarchitect.base")
-}
-
-refinedarchitect {
-    sonarQube("refinedmods_refinedstorage-emi-integration", "refinedmods")
+    id("com.refinedmods.refinedarchitect.root")
+    id("com.refinedmods.refinedarchitect.base")
 }
 
 subprojects {

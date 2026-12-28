@@ -7,6 +7,20 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-28
+
+### Added
+
+-   Configuration option to expose the entire storage network inventory to EMI for the craftables view. This is
+    disabled by default, as it can cause performance problems with large storage networks.
+
+### Fixed
+
+-   Support for Refined Storage v2.0.14.
+-   Performance problems when opening a Crafting Grid with large amounts of resources in storage.
+-   EMI showing recipes as craftable in the Crafting Grid when not all ingredients are available.
+-   On macOS, CMD + click is now used instead of CTRL + click to autocraft missing items from a recipe.
+
 ## [1.0.0] - 2025-03-28
 
 ### Fixed
@@ -87,7 +101,9 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 -   Recipe transfer integration for the Crafting Grid.
 -   Grid / EMI search box synchronization options.
 
-[Unreleased]: https://github.com/refinedmods/refinedstorage-emi-integration/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/refinedmods/refinedstorage-emi-integration/compare/v1.1.0...HEAD
+
+[1.1.0]: https://github.com/refinedmods/refinedstorage-emi-integration/compare/v1.0.0...v1.1.0
 
 [1.0.0]: https://github.com/refinedmods/refinedstorage-emi-integration/compare/v0.6.0...v1.0.0
 
