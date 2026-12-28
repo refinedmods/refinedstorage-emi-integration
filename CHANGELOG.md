@@ -14,8 +14,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+-   Support for Refined Storage v2.0.14.
 -   Performance problems when opening a Crafting Grid with large amounts of resources in storage.
 -   EMI showing recipes as craftable in the Crafting Grid when not all ingredients are available.
+-   On macOS, CMD + click is now used instead of CTRL + click to autocraft missing items from a recipe.
 
 ## [1.0.0] - 2025-03-28
 

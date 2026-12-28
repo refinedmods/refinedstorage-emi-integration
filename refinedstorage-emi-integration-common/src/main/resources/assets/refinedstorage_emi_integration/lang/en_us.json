@@ -7,6 +7,7 @@
   "gui.refinedstorage_emi_integration.transfer.missing_but_all_autocraftable": "Missing items, all are autocraftable",
   "gui.refinedstorage_emi_integration.transfer.missing_but_some_autocraftable": "Missing items, some are autocraftable",
   "gui.refinedstorage_emi_integration.transfer.ctrl_click_to_autocraft": "CTRL + click to autocraft",
+  "gui.refinedstorage_emi_integration.transfer.cmd_click_to_autocraft": "CMD + click to autocraft",
   "gui.refinedstorage_emi_integration.transfer.all_autocraftable": "All are autocraftable",
   "gui.refinedstorage_emi_integration.transfer.some_autocraftable": "Some are autocraftable",
   "mod.refinedstorage_emi_integration": "Refined Storage - EMI Integration",

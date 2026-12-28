@@ -7,6 +7,7 @@
   "gui.refinedstorage_emi_integration.transfer.missing_but_all_autocraftable": "부족한 항목이 있지만 모두 자동 제작 가능합니다",
   "gui.refinedstorage_emi_integration.transfer.missing_but_some_autocraftable": "부족한 항목 중 일부만 자동 제작 가능합니다",
   "gui.refinedstorage_emi_integration.transfer.ctrl_click_to_autocraft": "CTRL + 클릭으로 자동 제작",
+  "gui.refinedstorage_emi_integration.transfer.cmd_click_to_autocraft": "CMD + 클릭으로 자동 제작",
   "gui.refinedstorage_emi_integration.transfer.all_autocraftable": "모두 자동 제작 가능합니다",
   "gui.refinedstorage_emi_integration.transfer.some_autocraftable": "일부 자동 제작 가능합니다"
 }

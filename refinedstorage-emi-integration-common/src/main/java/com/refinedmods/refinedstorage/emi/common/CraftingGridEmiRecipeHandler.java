@@ -10,6 +10,7 @@ import com.refinedmods.refinedstorage.common.api.grid.view.GridResource;
 import com.refinedmods.refinedstorage.common.grid.AbstractCraftingGridContainerMenu;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
 import com.refinedmods.refinedstorage.common.support.tooltip.HelpClientTooltipComponent;
+import com.refinedmods.refinedstorage.common.util.ClientPlatformUtil;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -29,7 +30,6 @@ import dev.emi.emi.api.widget.SlotWidget;
 import dev.emi.emi.api.widget.Widget;
 import dev.emi.emi.runtime.EmiDrawContext;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.network.chat.Component;
@@ -42,6 +42,9 @@ import static java.util.Comparator.comparingLong;
 class CraftingGridEmiRecipeHandler<T extends AbstractCraftingGridContainerMenu> extends AbstractEmiRecipeHandler<T> {
     private static final Component CTRL_CLICK_TO_AUTOCRAFT = Component.translatable(
         "gui.%s.transfer.ctrl_click_to_autocraft".formatted(MOD_ID)
+    );
+    private static final Component CMD_CLICK_TO_AUTOCRAFT = Component.translatable(
+        "gui.%s.transfer.cmd_click_to_autocraft".formatted(MOD_ID)
     );
 
     @Override
@@ -85,7 +88,8 @@ class CraftingGridEmiRecipeHandler<T extends AbstractCraftingGridContainerMenu> 
     public boolean canCraft(final EmiRecipe recipe, final EmiCraftContext<T> context) {
         if (context.getType() == EmiCraftContext.Type.FILL_BUTTON) {
             // Keep the fill button enabled even when ingredients are missing:
-            // the player can still ctrl + click to autocraft them, and render/getTooltip show what is missing.
+            // the player can still ctrl + click (cmd + click on macOS) to autocraft them,
+            // and render/getTooltip show what is missing.
             return true;
         }
         // For other contexts, such as the craftables sidebar, only allow recipes whose ingredients are all present
@@ -132,7 +136,7 @@ class CraftingGridEmiRecipeHandler<T extends AbstractCraftingGridContainerMenu> 
             .map(input -> toTransferInput(context.getScreenHandler().getRepository(), available, input))
             .toList();
         final TransferType transferType = getTransferType(transferInputs);
-        if (transferType.canOpenAutocraftingPreview() && Screen.hasControlDown()) {
+        if (transferType.canOpenAutocraftingPreview() && ClientPlatformUtil.isCommandOrControlDown()) {
             final List<ResourceAmount> craftingRequests = createCraftingRequests(transferInputs);
             RefinedStorageClientApi.INSTANCE.openAutocraftingPreview(craftingRequests, context.getScreen());
             return false;
@@ -185,19 +189,22 @@ class CraftingGridEmiRecipeHandler<T extends AbstractCraftingGridContainerMenu> 
     }
 
     private List<ClientTooltipComponent> calculateTooltip(final TransferType type) {
+        final Component toAutocraftHint = ClientPlatformUtil.isCommand()
+            ? CMD_CLICK_TO_AUTOCRAFT
+            : CTRL_CLICK_TO_AUTOCRAFT;
         return switch (type) {
             case MISSING -> List.of(ClientTooltipComponent.create(EmiPort.ordered(NOT_ENOUGH_INGREDIENTS)));
             case MISSING_BUT_ALL_AUTOCRAFTABLE -> List.of(
                 createAutocraftableHint(
                     Component.translatable("gui.%s.transfer.missing_but_all_autocraftable".formatted(MOD_ID))
                 ),
-                HelpClientTooltipComponent.createAlwaysDisplayed(CTRL_CLICK_TO_AUTOCRAFT)
+                HelpClientTooltipComponent.createAlwaysDisplayed(toAutocraftHint)
             );
             case MISSING_BUT_SOME_AUTOCRAFTABLE -> List.of(
                 createAutocraftableHint(
                     Component.translatable("gui.%s.transfer.missing_but_some_autocraftable".formatted(MOD_ID))
                 ),
-                HelpClientTooltipComponent.createAlwaysDisplayed(CTRL_CLICK_TO_AUTOCRAFT)
+                HelpClientTooltipComponent.createAlwaysDisplayed(toAutocraftHint)
             );
             default -> Collections.emptyList();
         };
