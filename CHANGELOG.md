@@ -7,8 +7,14 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+-   Configuration option to expose the entire storage network inventory to EMI for the craftables view. This is
+    disabled by default, as it can cause performance problems with large storage networks.
+
 ### Fixed
 
+-   Performance problems when opening a Crafting Grid with large amounts of resources in storage.
 -   EMI showing recipes as craftable in the Crafting Grid when not all ingredients are available.
 
 ## [1.0.0] - 2025-03-28

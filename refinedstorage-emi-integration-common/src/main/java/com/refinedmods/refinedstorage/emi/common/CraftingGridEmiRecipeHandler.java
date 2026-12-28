@@ -11,6 +11,7 @@ import com.refinedmods.refinedstorage.common.grid.AbstractCraftingGridContainerM
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
 import com.refinedmods.refinedstorage.common.support.tooltip.HelpClientTooltipComponent;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -32,6 +33,8 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 import static com.refinedmods.refinedstorage.emi.common.Common.MOD_ID;
 import static java.util.Comparator.comparingLong;
@@ -43,6 +46,11 @@ class CraftingGridEmiRecipeHandler<T extends AbstractCraftingGridContainerMenu> 
 
     @Override
     public EmiPlayerInventory getInventory(final AbstractContainerScreen<T> screen) {
+        // EMI calls this very frequently (up to every 50ms) to refresh its craftables.
+        // Exposing the entire storage is expensive for large networks, so it's opt-in.
+        if (!Platform.getConfig().isExposeNetworkInventory()) {
+            return getPlayerAndCraftingMatrixInventory(screen.getMenu());
+        }
         final ResourceList available = screen.getMenu().getAvailableListForRecipeTransfer();
         return new EmiPlayerInventory(available.copyState().stream()
             .filter(resourceAmount -> resourceAmount.resource() instanceof ItemResource)
@@ -51,6 +59,21 @@ class CraftingGridEmiRecipeHandler<T extends AbstractCraftingGridContainerMenu> 
                 ((ItemResource) resourceAmount.resource()).components(),
                 resourceAmount.amount()
             )).toList());
+    }
+
+    private static EmiPlayerInventory getPlayerAndCraftingMatrixInventory(
+        final AbstractCraftingGridContainerMenu menu
+    ) {
+        final List<EmiStack> stacks = new ArrayList<>();
+        for (final Slot slot : menu.slots) {
+            if (slot.container instanceof Inventory) {
+                stacks.add(EmiStack.of(slot.getItem()));
+            }
+        }
+        for (final Slot slot : menu.getCraftingMatrixSlots()) {
+            stacks.add(EmiStack.of(slot.getItem()));
+        }
+        return new EmiPlayerInventory(stacks);
     }
 
     @Override
@@ -66,7 +89,8 @@ class CraftingGridEmiRecipeHandler<T extends AbstractCraftingGridContainerMenu> 
             return true;
         }
         // For other contexts, such as the craftables sidebar, only allow recipes whose ingredients are all present
-        // in the inventory provided by getInventory (storage, crafting matrix and player inventory).
+        // in the inventory provided by getInventory (crafting matrix and player inventory, plus the storage
+        // if exposing the network inventory is enabled).
         return context.getInventory().canCraft(recipe);
     }
 

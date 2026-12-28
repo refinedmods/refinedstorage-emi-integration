@@ -14,11 +14,17 @@
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
+    "main": [
+      "com.refinedmods.refinedstorage.emi.fabric.EmiRefinedStoragePlugin"
+    ],
     "emi": [
       "com.refinedmods.refinedstorage.emi.common.RefinedStorageEmiPlugin"
     ],
     "refinedstorage_plugin": [
       "com.refinedmods.refinedstorage.emi.fabric.EmiRefinedStoragePlugin"
+    ],
+    "modmenu": [
+      "com.refinedmods.refinedstorage.emi.fabric.ModMenuApiImpl"
     ]
   },
   "custom": {
@@ -35,6 +41,10 @@
     "minecraft": "~1.21",
     "refinedstorage": ">=2.0.0-beta.1",
     "emi": ">=1.1.10",
-    "java": ">=17"
+    "java": ">=17",
+    "cloth-config2": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
   }
 }
