@@ -7,6 +7,14 @@
   "gui.refinedstorage_emi_integration.transfer.missing_but_all_autocraftable": "アイテムが不足していますが、すべてオートクラフト可能です",
   "gui.refinedstorage_emi_integration.transfer.missing_but_some_autocraftable": "アイテムが不足していますが、いくつかはオートクラフト可能です",
   "gui.refinedstorage_emi_integration.transfer.ctrl_click_to_autocraft": "Ctrl + クリックでオートクラフト",
+  "gui.refinedstorage_emi_integration.transfer.cmd_click_to_autocraft": "CMD + click to autocraft",
   "gui.refinedstorage_emi_integration.transfer.all_autocraftable": "すべてオートクラフト可能です",
-  "gui.refinedstorage_emi_integration.transfer.some_autocraftable": "いくつかはオートクラフト可能です"
+  "gui.refinedstorage_emi_integration.transfer.some_autocraftable": "いくつかはオートクラフト可能です",
+  "mod.refinedstorage_emi_integration": "Refined Storage - EMI Integration",
+  "text.autoconfig.refinedstorage_emi_integration.title": "Refined Storage - EMI Integration Configuration",
+  "refinedstorage_emi_integration.configuration.title": "Refined Storage - EMI Integration Configuration",
+  "refinedstorage_emi_integration.configuration.section.refinedstorage_emi_integration.client.toml": "Refined Storage - EMI Integration Configuration",
+  "refinedstorage_emi_integration.configuration.section.refinedstorage_emi_integration.client.toml.title": "Refined Storage - EMI Integration Configuration",
+  "text.autoconfig.refinedstorage_emi_integration.option.exposeNetworkInventory": "Expose network inventory",
+  "text.autoconfig.refinedstorage_emi_integration.option.exposeNetworkInventory.tooltip": "Expose the entire storage network inventory to EMI, so that recipes craftable with items from storage are shown as craftables. This might cause performance problems with large storage networks."
 }
