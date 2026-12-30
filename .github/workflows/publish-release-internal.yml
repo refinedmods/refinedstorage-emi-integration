@@ -12,6 +12,5 @@ jobs:
     with:
       project-name: 'Refined Storage - EMI Integration'
       mutation-testing: false
-      javadoc: false
       curseforge: true
       modrinth: true
