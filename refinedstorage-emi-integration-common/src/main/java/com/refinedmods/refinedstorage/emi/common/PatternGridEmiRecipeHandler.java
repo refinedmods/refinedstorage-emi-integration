@@ -30,6 +30,7 @@ import net.minecraft.network.chat.Component;
 
 import static com.refinedmods.refinedstorage.emi.common.Common.MOD_ID;
 
+// TODO: switch all pattern recipe handlers to AbstractPatternGridContainerMenu on 26.1.2
 class PatternGridEmiRecipeHandler extends AbstractEmiRecipeHandler<PatternGridContainerMenu> {
     private static final List<ClientTooltipComponent> ALL_AUTOCRAFTABLE_TOOLTIP = List.of(
         createAutocraftableHint(Component.translatable("gui.%s.transfer.all_autocraftable".formatted(MOD_ID)))
